@@ -43,6 +43,14 @@ async function main() {
     process.exit(1);
   }
 
+  const headers = await readFile(join(DIST, "_headers"), "utf8");
+  if (/style-src[^;]*'self'[^;]*;/i.test(headers) && !/style-src[^;]*'unsafe-inline'/i.test(headers)) {
+    console.error(
+      "Build verification failed: _headers CSP style-src must include 'unsafe-inline' when CSS is inlined.",
+    );
+    process.exit(1);
+  }
+
   console.log("Build verification passed: CSS inlined, no render-blocking stylesheet, LCP preload configured.");
 }
 
