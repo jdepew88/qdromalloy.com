@@ -1,16 +1,15 @@
 ---
 import Container from "../shared/Container.astro";
 import SectionEyebrow from "../shared/SectionEyebrow.astro";
-import { whyTrust } from "../../config/site";
+import { whyTrust, whyTrustContent } from "../../config/site";
 ---
 
 <section id="why" class="section section-warm">
   <Container>
     <SectionEyebrow label="Why trust this office" />
     <h2 class="section-title">Why families and attorneys call <span class="text-nowrap">Patrick J. Malloy</span></h2>
-    <p class="section-intro">
-      Retirement division orders affect your financial future. This office focuses on clear fees, careful drafting, and responsive service.
-    </p>
+    <p class="section-audience">{whyTrustContent.audienceLine}</p>
+    <p class="section-intro">{whyTrustContent.intro}</p>
     <ul class="trust-grid">
       {
         whyTrust.map((item, index) => (

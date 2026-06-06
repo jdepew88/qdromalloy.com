@@ -37,8 +37,8 @@ import { site, fees } from "../../config/site";
     <p class="fee-note">{fees.note}</p>
 
     <div class="fee-cta">
-      <BtnLink href={site.phone.href} text="Call to confirm pricing" variant="on-dark-primary" />
-      <BtnLink href={site.email.href} text="Email the office" variant="on-dark-secondary" />
+      <BtnLink href={site.phone.href} text={site.primaryPhoneCta} variant="on-dark-primary" />
+      <BtnLink href={site.email.href} text={site.emailCta} variant="on-dark-secondary" />
     </div>
   </Container>
 </section>

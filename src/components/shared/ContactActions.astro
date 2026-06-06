@@ -17,7 +17,7 @@ const isDark = isHero || isCta;
 <div class:list={["cta-block", isDark && "cta-block--dark"]}>
   {
     showPhoneLabel && (
-      <p class:list={["cta-label", isDark && "cta-label--dark"]}>Call the office</p>
+      <p class:list={["cta-label", isDark && "cta-label--dark"]}>Contact the office</p>
     )
   }
   <a
@@ -31,13 +31,12 @@ const isDark = isHero || isCta;
   <div class="cta-buttons">
     <BtnLink
       href={site.phone.href}
-      text="Call for QDRO Assistance"
+      text={site.primaryPhoneCta}
       variant={isDark ? "on-dark-primary" : "primary"}
-      className={isCta ? "" : "btn-block"}
     />
     <BtnLink
       href={site.email.href}
-      text="Email the Office"
+      text={site.emailCta}
       variant={isDark ? "on-dark-secondary" : "secondary"}
     />
   </div>

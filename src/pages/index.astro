@@ -7,9 +7,11 @@ import HowItWorks from "../components/sections/HowItWorks.astro";
 import Fees from "../components/sections/Fees.astro";
 import WhyTrust from "../components/sections/WhyTrust.astro";
 import ContactCta from "../components/sections/ContactCta.astro";
+import { site } from "../config/site";
 ---
 
 <Layout>
+  <link slot="head" rel="preload" as="image" href={site.heroImage.avif} type="image/avif" />
   <main>
     <Hero />
     <Who />

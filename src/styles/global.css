@@ -67,6 +67,15 @@ h1, h2, h3, .section-title, .hero__title {
   font-size: 1.0625rem;
 }
 
+.section-audience {
+  margin-top: 0.75rem;
+  max-width: 42rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
 .section-intro--light {
   color: rgba(255, 255, 255, 0.82);
 }
@@ -238,6 +247,14 @@ a:focus-visible {
   margin-top: 1.75rem;
 }
 
+.hero__trust-line {
+  margin-top: 1.25rem;
+  max-width: 22rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+
 @media (max-width: 639px) {
   .hero__inner {
     justify-content: stretch;
@@ -365,7 +382,13 @@ a:focus-visible {
 
 @media (min-width: 768px) {
   .plan-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .plan-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -375,16 +398,15 @@ a:focus-visible {
   border-radius: 0.5rem;
   padding: 1.5rem;
   box-shadow: 0 4px 20px rgba(26, 47, 74, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .plan-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(26, 47, 74, 0.1);
+  box-shadow: 0 6px 24px rgba(26, 47, 74, 0.08);
 }
 
 .plan-card__icon {
   display: block;
+  margin-inline: auto;
 }
 
 .plan-card__title {
@@ -400,39 +422,6 @@ a:focus-visible {
   color: var(--color-text-muted);
 }
 
-.service-grid {
-  display: grid;
-  gap: 1rem;
-  margin-top: 2rem;
-  list-style: none;
-  padding: 0;
-}
-
-@media (min-width: 768px) {
-  .service-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.service-card {
-  background: #fff;
-  border-left: 3px solid var(--color-gold);
-  border-radius: 0 0.375rem 0.375rem 0;
-  padding: 1.25rem 1.25rem 1.25rem 1rem;
-  box-shadow: 0 2px 12px rgba(26, 47, 74, 0.05);
-}
-
-.service-card__title {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.service-card__text {
-  margin-top: 0.35rem;
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-}
-
 /* Steps */
 .steps-grid {
   display: grid;
@@ -440,7 +429,7 @@ a:focus-visible {
   margin-top: 2rem;
   list-style: none;
   padding: 0;
-  counter-reset: none;
+  counter-reset: step;
 }
 
 @media (min-width: 768px) {
@@ -461,14 +450,17 @@ a:focus-visible {
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   padding: 1.5rem 1.25rem 1.25rem;
+  counter-increment: step;
 }
 
-.step-card__num {
-  display: inline-flex;
+.step-card::before {
+  content: counter(step);
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
+  margin-inline: auto;
   border-radius: 999px;
   background: var(--color-navy);
   color: var(--color-gold-light);
@@ -532,12 +524,10 @@ a:focus-visible {
   border-radius: 0.5rem;
   padding: 1.5rem;
   background: #fff;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .fee-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
 .fee-card__savings {
@@ -607,15 +597,25 @@ a:focus-visible {
 }
 
 .fee-cta {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 0.75rem;
   margin-top: 1.5rem;
+  width: max-content;
+  max-width: 100%;
+}
+
+.fee-cta .btn {
+  width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+  text-align: center;
 }
 
 @media (min-width: 640px) {
   .fee-cta {
-    flex-direction: row;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 36rem;
   }
 }
 
@@ -712,14 +712,18 @@ a:focus-visible {
 }
 
 .contact-band__actions .cta-buttons {
-  flex-direction: column;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .contact-band__actions .btn {
-  width: 100%;
   white-space: normal;
   line-height: 1.35;
-  padding-inline: 1rem;
+}
+
+.contact-band__actions .cta-email {
+  text-align: center;
 }
 
 /* CTA block */
@@ -775,16 +779,24 @@ a:focus-visible {
 }
 
 .cta-buttons {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 0.75rem;
   margin-top: 1.25rem;
+  width: max-content;
+  max-width: 100%;
+}
+
+.cta-buttons .btn {
+  width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+  text-align: center;
 }
 
 @media (min-width: 480px) {
-  .cta-buttons {
-    flex-direction: row;
-    flex-wrap: wrap;
+  .hero__copy .cta-buttons {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
   }
 }
 
@@ -824,7 +836,7 @@ a:focus-visible {
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  filter: brightness(0.97);
 }
 
 .btn-primary {

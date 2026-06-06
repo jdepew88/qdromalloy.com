@@ -7,12 +7,16 @@ export const site = {
     "California QDRO preparation and related retirement division document services by Attorney Patrick J. Malloy. Call or email for assistance with QDROs, IRA division documents, and joinders.",
   tagline: "Flat-fee QDRO and retirement division document preparation for California family law matters.",
   heroSubtext:
-    "Talk with the office before you commit. Discuss your plans, confirm pricing, and get clear next steps by phone or email.",
+    "Discuss your plans, confirm pricing, and learn the next steps before moving forward.",
   canonicalUrl: "https://qdromalloy.com/",
   phone: {
     display: "(626) 584-5780",
     href: "tel:+16265845780",
   },
+  primaryPhoneCta: "Call to Discuss Your QDRO",
+  emailCta: "Email the Office",
+  remoteServiceLine:
+    "Services are available for California family law matters by phone, email, and mail. No office visit required.",
   phoneHours: "Monday–Friday, 9:00 a.m. to 5:00 p.m.",
   email: {
     display: "pjmalloy@qdromalloy.com",
@@ -37,8 +41,8 @@ export const site = {
 
 export const heroHighlights = [
   { title: "Flat fee schedule", detail: "Clear per-order pricing—no hourly billing surprises." },
-  { title: "Drafts prepared promptly", detail: "Orders mailed as soon as possible after documents are received." },
-  { title: "QDRO-focused practice", detail: "100% retirement division work since 2006." },
+  { title: "Licensed California attorney", detail: "Preparing QDROs since 1998; QDRO-focused practice since 2006." },
+  { title: "QDRO-focused practice", detail: "Retirement division documents have been the sole focus of this office since 2006." },
 ] as const;
 
 export const whoContent = {
@@ -47,7 +51,7 @@ export const whoContent = {
   intro:
     "Licensed California attorney since December 1994. Preparing Qualified Domestic Relations Orders since 1998. Closed general divorce practice in October 2006 to concentrate entirely on QDRO and joinder preparation.",
   body:
-    "Parties, attorneys, and family law professionals contact this office when a judgment calls for dividing qualified retirement plans, IRAs, or related accounts and the right court documents must be prepared correctly the first time.",
+    "Parties, attorneys, and family law professionals contact this office when a judgment calls for dividing qualified retirement plans, IRAs, or related accounts and the court documents must be prepared with care.",
   stats: [
     { value: "1994", label: "Licensed in California" },
     { value: "1998", label: "Preparing QDROs" },
@@ -55,46 +59,47 @@ export const whoContent = {
   ],
 } as const;
 
-export const planTypes = [
+export const whatWePrepareContent = {
+  eyebrow: "Services",
+  heading: "Retirement division documents for California family law",
+  intro:
+    "Flat-fee preparation of QDROs, IRA division documents, and joinders when required by your judgment or plan administrator.",
+} as const;
+
+export const whatWePrepare = [
   {
-    title: "Defined benefit pensions",
-    description: "Traditional pension plans requiring a QDRO to assign an alternate payee's share.",
+    title: "QDROs for defined benefit pension plans",
+    description:
+      "Court orders to divide traditional pension plans and assign an alternate payee's share.",
     icon: "/images/placeholder-pension.svg",
   },
   {
-    title: "Defined contribution plans",
-    description: "401(k), 403(b), 457, and similar accounts divided by QDRO.",
+    title: "QDROs for defined contribution plans",
+    description:
+      "401(k), 403(b), 457, and similar accounts. Court orders to divide these retirement plans under your judgment.",
     icon: "/images/placeholder-401k.svg",
   },
   {
-    title: "IRA division",
-    description: "IRA letters of instruction or IRA domestic relations orders when required.",
+    title: "IRA letters / IRA DROs",
+    description:
+      "Letters of instruction or IRA domestic relations orders when the custodian requires them.",
     icon: "/images/placeholder-ira.svg",
   },
-] as const;
-
-export const services = [
   {
-    title: "Qualified Domestic Relations Orders",
-    description: "Court orders to divide qualified retirement plans in divorce and family law cases.",
-  },
-  {
-    title: "IRA letters & division documents",
-    description: "Transfer paperwork when the account custodian requires a separate instrument.",
-  },
-  {
-    title: "Joinder documents",
-    description: "Prepared only when the plan administrator or your matter requires them.",
+    title: "Joinder documents when required",
+    description:
+      "Prepared only when the plan administrator or your matter requires them.",
+    icon: "/images/placeholder-joinder.svg",
   },
 ] as const;
 
 export const steps = [
   {
-    title: "Call or email the office",
+    title: "Call or email",
     description: "Discuss your matter, plans involved, and what documents are needed before moving forward.",
   },
   {
-    title: "Send judgment & plan information",
+    title: "Send judgment and plan information",
     description: "Provide the judgment, plan details, and any materials the office requests.",
   },
   {
@@ -102,7 +107,7 @@ export const steps = [
     description: "A draft QDRO or related document is prepared for your review.",
   },
   {
-    title: "Review, approval & signatures",
+    title: "Review, approval, and signature process",
     description: "Complete the review and signature steps required for your case.",
   },
 ] as const;
@@ -110,7 +115,7 @@ export const steps = [
 export const fees = {
   promoHeadline: "Pay on time, save $100",
   promoSubtext:
-    "Nearly every client pays the discounted rate. Pay within 10 days of your bill and opening email and the fee below applies—not the higher standard rate.",
+    "Pay within 10 days of your bill and opening email and the discounted rate below applies—not the higher standard rate.",
   regularExplainer:
     "The standard rate is $1,100 per QDRO or IRA letter and $425 per joinder set. Those amounts apply only if payment arrives after the 10-day discount window.",
   items: [
@@ -133,21 +138,28 @@ export const fees = {
     "An additional $50 discount per QDRO may apply when multiple orders are prepared on one case. Joinder discounts apply when two or more sets are required. Extra fees may apply for certain calculations—call or email to confirm what your matter requires.",
 } as const;
 
+export const whyTrustContent = {
+  audienceLine:
+    "Assisting self-represented parties and attorneys with California QDRO preparation.",
+  intro:
+    "Retirement division orders affect your financial future. This office focuses on clear fees, careful drafting, and responsive service.",
+} as const;
+
 export const whyTrust = [
   {
     title: "Affordability without compromise",
     description:
-      "Flat fees matter—but having the order prepared correctly the first time matters more.",
+      "Flat fees matter—and careful drafting of the order matters just as much.",
   },
   {
     title: "Prompt draft preparation",
     description:
-      "Draft QDROs are prepared and mailed as soon as possible, generally within days after receipt of requested documents.",
+      "Drafts are prepared promptly after requested documents are received.",
   },
   {
     title: "Clear communication",
     description:
-      "Consultations by phone, email, or mail. Voicemail messages are returned promptly—usually the same or next business day.",
+      "Consultations by phone, email, or mail. Voicemail messages are returned as promptly as possible—often the same or next business day.",
   },
   {
     title: "Focused QDRO experience",
@@ -158,8 +170,7 @@ export const whyTrust = [
 
 export const contactContent = {
   heading: "Ready to discuss your QDRO?",
-  subtext:
-    "Call or email to confirm plans, pricing, and next steps. Remote service—no in-person office visit required.",
+  subtext: "Call or email to confirm plans, pricing, and next steps for your matter.",
   voicemailNote:
     "If you reach voicemail, leave your name, phone number, and a brief description of the retirement plans to be divided.",
 } as const;

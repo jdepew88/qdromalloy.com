@@ -11,12 +11,10 @@ import { steps } from "../../config/site";
     <p class="section-intro">
       A straightforward process—discuss your matter, provide documents, review the draft, and complete signatures.
     </p>
-    <ol class="steps-grid">
+    <ol class="steps-grid" role="list">
       {
-        steps.map((step, index) => (
+        steps.map((step) => (
           <li class="step-card">
-            <span class="step-card__num" aria-hidden="true">{index + 1}</span>
-            <span class="sr-only">Step {index + 1}:</span>
             <h3 class="step-card__title">{step.title}</h3>
             <p class="step-card__text">{step.description}</p>
           </li>

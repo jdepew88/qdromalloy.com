@@ -39,6 +39,7 @@ const {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body class="page-body">
     <slot />
