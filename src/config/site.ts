@@ -53,7 +53,7 @@ export const whoContent = {
   body:
     "Parties, attorneys, and family law professionals contact this office when a judgment calls for dividing qualified retirement plans, IRAs, or related accounts and the court documents must be prepared with care.",
   stats: [
-    { value: "1994", label: "Licensed in California and Texas" },
+    { value: "1994", label: "Licensed in California" },
     { value: "1998", label: "Preparing QDROs" },
     { value: "2006", label: "QDRO-only focus" },
   ],
