@@ -152,7 +152,7 @@ export const whyTrust = [
   {
     title: "Focused QDRO experience",
     description:
-      "Decades preparing retirement division documents for California family law—not general practice distractions.",
+      "Mr. Malloy knows how to draft a QDRO that fits the plan, follows the judgment, and meets what courts and administrators require.",
   },
 ] as const;
 

@@ -44,6 +44,10 @@ h1, h2, h3, .section-title, .hero__title {
   margin-top: 0.35rem;
 }
 
+.text-nowrap {
+  white-space: nowrap;
+}
+
 .section-title--light {
   color: #fff;
 }
