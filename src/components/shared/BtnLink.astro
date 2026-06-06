@@ -2,15 +2,20 @@
 export interface Props {
   href: string;
   text: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "on-dark-primary" | "on-dark-secondary";
   className?: string;
 }
 
 const { href, text, variant = "primary", className = "" } = Astro.props;
 
-const variantClass = variant === "primary" ? "btn-primary" : "btn-secondary";
+const variantClasses: Record<NonNullable<Props["variant"]>, string> = {
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  "on-dark-primary": "btn-on-dark-primary",
+  "on-dark-secondary": "btn-on-dark-secondary",
+};
 ---
 
-<a href={href} class={`btn ${variantClass} ${className}`}>
+<a href={href} class={`btn ${variantClasses[variant]} ${className}`}>
   {text}
 </a>

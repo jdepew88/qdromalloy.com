@@ -4,40 +4,46 @@ import { site } from "../../config/site";
 
 export interface Props {
   showPhoneLabel?: boolean;
+  theme?: "default" | "hero" | "cta";
 }
 
-const { showPhoneLabel = true } = Astro.props;
+const { showPhoneLabel = true, theme = "default" } = Astro.props;
 const phoneLabel = `Call ${site.phone.display}`;
+const isHero = theme === "hero";
+const isCta = theme === "cta";
+const isDark = isHero || isCta;
 ---
 
-<div class="cta-block">
+<div class:list={["cta-block", isDark && "cta-block--dark"]}>
   {
     showPhoneLabel && (
-      <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
-        Call the office
-      </p>
+      <p class:list={["cta-label", isDark && "cta-label--dark"]}>Call the office</p>
     )
   }
-  <a href={site.phone.href} class="phone-display" aria-label={phoneLabel}>
+  <a
+    href={site.phone.href}
+    class:list={["phone-display", isDark && "phone-display--dark"]}
+    aria-label={phoneLabel}
+  >
     {site.phone.display}
   </a>
-  <p class="mt-2 text-sm text-muted">Phone hours: {site.phoneHours}</p>
-  <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+  <p class:list={["cta-hours", isDark && "cta-hours--dark"]}>Phone hours: {site.phoneHours}</p>
+  <div class="cta-buttons">
     <BtnLink
       href={site.phone.href}
       text="Call for QDRO Assistance"
-      variant="primary"
-      className="btn-block btn-block-sm"
+      variant={isDark ? "on-dark-primary" : "primary"}
+      className={isCta ? "" : "btn-block"}
     />
     <BtnLink
       href={site.email.href}
       text="Email the Office"
-      variant="secondary"
+      variant={isDark ? "on-dark-secondary" : "secondary"}
     />
   </div>
-  <p class="mt-4 text-muted">
-    <span class="font-medium text-[var(--color-text)]">Email:</span>
-    <a href={site.email.href} class="text-link ml-1">
+  <p class:list={["cta-email", isDark && "cta-email--dark"]}>
+    <span class="cta-email-label">Email:</span>
+    <a href={site.email.href} class:list={["text-link", isDark && "text-link--dark"]}>
       {site.email.display}
     </a>
   </p>

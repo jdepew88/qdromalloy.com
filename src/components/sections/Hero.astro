@@ -1,37 +1,44 @@
 ---
-import Container from "../shared/Container.astro";
 import ContactActions from "../shared/ContactActions.astro";
-import { site } from "../../config/site";
+import { site, heroHighlights } from "../../config/site";
 
 const { heroImage } = site;
 ---
 
-<section class="section section-white">
-  <Container>
-    <div class="hero-layout">
-      <div class="hero-main">
-        <h1 class="heading-page">{site.title}</h1>
-        <p class="text-muted mt-5 max-w-2xl text-lg">{site.description}</p>
-        <p class="text-muted mt-4 max-w-2xl">{site.heroExplanation}</p>
-        <div class="mt-8 max-w-xl">
-          <ContactActions />
-        </div>
-      </div>
-      <figure class="hero-figure">
-        <picture>
-          <source srcset={heroImage.avif} type="image/avif" />
-          <source srcset={heroImage.webp} type="image/webp" />
-          <img
-            src={heroImage.webp}
-            alt={heroImage.alt}
-            width={heroImage.width}
-            height={heroImage.height}
-            decoding="async"
-            fetchpriority="high"
-          />
-        </picture>
-        <figcaption class="hero-caption">Pasadena, California</figcaption>
-      </figure>
+<section class="hero" id="top">
+  <picture class="hero__bg">
+    <source srcset={heroImage.avif} type="image/avif" />
+    <source srcset={heroImage.webp} type="image/webp" />
+    <img
+      src={heroImage.webp}
+      alt={heroImage.alt}
+      width={heroImage.width}
+      height={heroImage.height}
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <div class="hero__overlay"></div>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="hero__firm">{site.firmName}</p>
+      <h1 class="hero__title">{site.title}</h1>
+      <p class="hero__tagline">{site.tagline}</p>
+      <p class="hero__sub">{site.heroSubtext}</p>
+      <ContactActions theme="hero" />
     </div>
-  </Container>
+  </div>
+</section>
+
+<section class="highlights" aria-label="Office highlights">
+  <div class="highlights__grid">
+    {
+      heroHighlights.map((item) => (
+        <article class="highlight-card">
+          <p class="highlight-card__title">{item.title}</p>
+          <p class="highlight-card__text">{item.detail}</p>
+        </article>
+      ))
+    }
+  </div>
 </section>

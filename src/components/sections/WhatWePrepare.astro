@@ -1,0 +1,38 @@
+---
+import Container from "../shared/Container.astro";
+import SectionEyebrow from "../shared/SectionEyebrow.astro";
+import { planTypes, services } from "../../config/site";
+---
+
+<section id="what" class="section section-alt">
+  <Container>
+    <SectionEyebrow label="What we prepare" />
+    <h2 class="section-title">Retirement division documents for California family law</h2>
+    <p class="section-intro">
+      Qualified Domestic Relations Orders primarily divide pensions and contribution plans. IRAs use separate letters or orders when required.
+    </p>
+
+    <div class="plan-grid">
+      {
+        planTypes.map((plan) => (
+          <article class="plan-card">
+            <img src={plan.icon} alt="" width="64" height="64" class="plan-card__icon" loading="lazy" />
+            <h3 class="plan-card__title">{plan.title}</h3>
+            <p class="plan-card__text">{plan.description}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <ul class="service-grid">
+      {
+        services.map((service) => (
+          <li class="service-card">
+            <h3 class="service-card__title">{service.title}</h3>
+            <p class="service-card__text">{service.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>

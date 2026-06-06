@@ -1,18 +1,21 @@
 ---
 import Container from "../shared/Container.astro";
 import ContactActions from "../shared/ContactActions.astro";
-import { site } from "../../config/site";
+import { site, contactContent } from "../../config/site";
 ---
 
-<section id="contact" class="section section-white border-b-0">
+<section id="contact" class="section section-cta">
   <Container>
-    <h2 class="heading-section">Contact the Office</h2>
-    <p class="text-muted mt-4 max-w-2xl">
-      For help with a California QDRO or related retirement division document, contact the office to discuss the next step.
-    </p>
-    <div class="mt-8 max-w-xl">
-      <ContactActions showPhoneLabel={false} />
+    <div class="contact-band">
+      <div class="contact-band__copy">
+        <h2 class="contact-band__title">{contactContent.heading}</h2>
+        <p class="contact-band__text">{contactContent.subtext}</p>
+        <p class="contact-band__note">{contactContent.voicemailNote}</p>
+        <p class="disclaimer contact-band__disclaimer">{site.disclaimer}</p>
+      </div>
+      <div class="contact-band__actions">
+        <ContactActions showPhoneLabel={true} theme="cta" />
+      </div>
     </div>
-    <p class="disclaimer mt-10 max-w-2xl">{site.disclaimer}</p>
   </Container>
 </section>

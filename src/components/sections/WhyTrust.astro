@@ -1,0 +1,26 @@
+---
+import Container from "../shared/Container.astro";
+import SectionEyebrow from "../shared/SectionEyebrow.astro";
+import { whyTrust } from "../../config/site";
+---
+
+<section id="why" class="section section-warm">
+  <Container>
+    <SectionEyebrow label="Why trust this office" />
+    <h2 class="section-title">Why families and attorneys call Patrick J. Malloy</h2>
+    <p class="section-intro">
+      Retirement division orders affect your financial future. This office focuses on clear fees, careful drafting, and responsive service.
+    </p>
+    <ul class="trust-grid">
+      {
+        whyTrust.map((item, index) => (
+          <li class="trust-card">
+            <span class="trust-card__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <h3 class="trust-card__title">{item.title}</h3>
+            <p class="trust-card__text">{item.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>

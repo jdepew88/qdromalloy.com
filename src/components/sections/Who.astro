@@ -1,0 +1,39 @@
+---
+import Container from "../shared/Container.astro";
+import SectionEyebrow from "../shared/SectionEyebrow.astro";
+import { site, whoContent } from "../../config/site";
+---
+
+<section id="who" class="section section-white">
+  <Container>
+    <div class="who-grid">
+      <div class="who-photo">
+        <img
+          src={site.attorneyPhoto.src}
+          alt={site.attorneyPhoto.alt}
+          width={site.attorneyPhoto.width}
+          height={site.attorneyPhoto.height}
+          loading="lazy"
+          decoding="async"
+          class="who-photo__img"
+        />
+      </div>
+      <div class="who-content">
+        <SectionEyebrow label={whoContent.eyebrow} />
+        <h2 class="section-title">{whoContent.heading}</h2>
+        <p class="lead">{whoContent.intro}</p>
+        <p class="text-muted">{whoContent.body}</p>
+        <dl class="stat-row">
+          {
+            whoContent.stats.map((stat) => (
+              <div class="stat-card">
+                <dt class="stat-card__value">{stat.value}</dt>
+                <dd class="stat-card__label">{stat.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </Container>
+</section>

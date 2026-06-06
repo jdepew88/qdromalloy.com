@@ -1,20 +1,24 @@
 ---
 import Container from "../shared/Container.astro";
+import SectionEyebrow from "../shared/SectionEyebrow.astro";
 import { steps } from "../../config/site";
 ---
 
-<section id="how-it-works" class="section section-surface">
+<section id="how" class="section section-white">
   <Container>
-    <h2 class="heading-section">How It Works</h2>
-    <ol class="mt-10 space-y-6">
+    <SectionEyebrow label="How it works" />
+    <h2 class="section-title">Four steps from first call to draft order</h2>
+    <p class="section-intro">
+      A straightforward process—discuss your matter, provide documents, review the draft, and complete signatures.
+    </p>
+    <ol class="steps-grid">
       {
         steps.map((step, index) => (
-          <li class="flex gap-4">
-            <span class="step-marker" aria-hidden="true">
-              {index + 1}
-            </span>
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">{index + 1}</span>
             <span class="sr-only">Step {index + 1}:</span>
-            <span class="pt-2 text-lg">{step}</span>
+            <h3 class="step-card__title">{step.title}</h3>
+            <p class="step-card__text">{step.description}</p>
           </li>
         ))
       }

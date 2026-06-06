@@ -1,15 +1,14 @@
 export const site = {
-  /** Document title (browser tab / search results) */
   pageTitle: "California QDRO Preparation | Patrick J. Malloy",
-  /** Single H1 on the page */
-  title: "California QDRO Preparation by Attorney Patrick J. Malloy",
+  title: "California QDRO Preparation",
+  firmName: "Law Office of Patrick J. Malloy",
+  attorneyName: "Patrick J. Malloy, Esq.",
   metaDescription:
     "California QDRO preparation and related retirement division document services by Attorney Patrick J. Malloy. Call or email for assistance with QDROs, IRA division documents, and joinders.",
-  description:
-    "Flat-fee preparation of Qualified Domestic Relations Orders and related retirement division documents for California family law matters.",
+  tagline: "Flat-fee QDRO and retirement division document preparation for California family law matters.",
+  heroSubtext:
+    "Talk with the office before you commit. Discuss your plans, confirm pricing, and get clear next steps by phone or email.",
   canonicalUrl: "https://qdromalloy.com/",
-  heroExplanation:
-    "This office prepares retirement division documents used in California family law matters — including QDROs and related paperwork needed to divide qualified retirement plans and IRAs. This is general information only; contact the office to discuss your specific situation.",
   phone: {
     display: "(626) 584-5780",
     href: "tel:+16265845780",
@@ -19,66 +18,148 @@ export const site = {
     display: "pjmalloy@qdromalloy.com",
     href: "mailto:pjmalloy@qdromalloy.com",
   },
-  fees: {
-    qdroRegular: "$1,100",
-    qdroDiscounted: "$1,000",
-    joinderRegular: "$425",
-    joinderDiscounted: "$400",
-    note:
-      "Discounted QDRO and IRA letter rates apply when the fee is paid within 10 days of the bill and opening email. An additional $50 discount per QDRO may apply when multiple orders are prepared on one case. Joinder discounts apply when two or more sets are required on a case. Extra fees may apply for certain calculations — call or email to confirm what is needed for your matter.",
-  },
   heroImage: {
-    avif: "/images/pasadena-area.avif",
-    webp: "/images/pasadena-area.webp",
-    width: 480,
-    height: 360,
-    alt: "Pasadena, California, where the office provides remote QDRO preparation services",
+    avif: "/images/hero-bokeh.avif",
+    webp: "/images/hero-bokeh.webp",
+    width: 1024,
+    height: 682,
+    alt: "Soft-focus city lights at dusk",
+  },
+  attorneyPhoto: {
+    src: "/images/placeholder-attorney.svg",
+    width: 400,
+    height: 480,
+    alt: "Photo placeholder — Patrick J. Malloy, Esq.",
   },
   disclaimer:
     "Information on this website is general information only and does not create an attorney-client relationship. Contact the office to discuss your specific matter.",
-  /**
-   * TODO: Confirm whether to publish a mailing address on this site.
-   * qdromalloy.com lists: 221 East Walnut Street, Suite 200, Pasadena, CA 91101
-   * State Bar profile (Bar #174569) lists: 244 FM 306, Suite 120, PMB 408, New Braunfels, TX 78130
-   * The current site states consultations are remote and in-person office visits are not required.
-   * Do not display a street address until Patrick J. Malloy confirms which address to use.
-   */
 } as const;
 
-export const trustItems = [
-  "Licensed California Attorney Since 1994",
-  "QDRO Preparation Since 1998",
-  "Remote Service Available",
+export const heroHighlights = [
+  { title: "Flat fee schedule", detail: "Clear per-order pricing—no hourly billing surprises." },
+  { title: "Drafts prepared promptly", detail: "Orders mailed as soon as possible after documents are received." },
+  { title: "QDRO-focused practice", detail: "100% retirement division work since 2006." },
+] as const;
+
+export const whoContent = {
+  eyebrow: "Who",
+  heading: "Patrick J. Malloy, Esq.",
+  intro:
+    "Licensed California attorney since December 1994. Preparing Qualified Domestic Relations Orders since 1998. Closed general divorce practice in October 2006 to concentrate entirely on QDRO and joinder preparation.",
+  body:
+    "Parties, attorneys, and family law professionals contact this office when a judgment calls for dividing qualified retirement plans, IRAs, or related accounts and the right court documents must be prepared correctly the first time.",
+  stats: [
+    { value: "1994", label: "Licensed in California" },
+    { value: "1998", label: "Preparing QDROs" },
+    { value: "2006", label: "QDRO-only focus" },
+  ],
+} as const;
+
+export const planTypes = [
+  {
+    title: "Defined benefit pensions",
+    description: "Traditional pension plans requiring a QDRO to assign an alternate payee's share.",
+    icon: "/images/placeholder-pension.svg",
+  },
+  {
+    title: "Defined contribution plans",
+    description: "401(k), 403(b), 457, and similar accounts divided by QDRO.",
+    icon: "/images/placeholder-401k.svg",
+  },
+  {
+    title: "IRA division",
+    description: "IRA letters of instruction or IRA domestic relations orders when required.",
+    icon: "/images/placeholder-ira.svg",
+  },
 ] as const;
 
 export const services = [
   {
-    title: "QDROs for retirement plan division",
-    description:
-      "Orders to divide 401(k), pension, and other qualified retirement plans in a divorce or family law case.",
+    title: "Qualified Domestic Relations Orders",
+    description: "Court orders to divide qualified retirement plans in divorce and family law cases.",
   },
   {
-    title: "IRA division letters and related documents",
-    description:
-      "Letters and paperwork to transfer or divide IRA accounts when a separate document is required.",
+    title: "IRA letters & division documents",
+    description: "Transfer paperwork when the account custodian requires a separate instrument.",
   },
   {
-    title: "Joinder documents when required by the plan or matter",
-    description:
-      "Joinder papers when the plan administrator or your case requires a party or plan to be joined.",
+    title: "Joinder documents",
+    description: "Prepared only when the plan administrator or your matter requires them.",
   },
 ] as const;
 
 export const steps = [
-  "Call or email the office to discuss your matter",
-  "Provide the judgment and retirement plan information",
-  "A draft order is prepared for your review",
-  "Complete the review, approval, and signature steps for your case",
+  {
+    title: "Call or email the office",
+    description: "Discuss your matter, plans involved, and what documents are needed before moving forward.",
+  },
+  {
+    title: "Send judgment & plan information",
+    description: "Provide the judgment, plan details, and any materials the office requests.",
+  },
+  {
+    title: "Draft order prepared",
+    description: "A draft QDRO or related document is prepared for your review.",
+  },
+  {
+    title: "Review, approval & signatures",
+    description: "Complete the review and signature steps required for your case.",
+  },
 ] as const;
 
-export const whyChooseUs = [
-  "Longstanding QDRO preparation experience",
-  "Flat-fee structure where available",
-  "Clear communication by phone, email, and mail",
-  "Focused retirement division document preparation",
+export const fees = {
+  promoHeadline: "Pay on time, save $100",
+  promoSubtext:
+    "Nearly every client pays the discounted rate. Pay within 10 days of your bill and opening email and the fee below applies—not the higher standard rate.",
+  regularExplainer:
+    "The standard rate is $1,100 per QDRO or IRA letter and $425 per joinder set. Those amounts apply only if payment arrives after the 10-day discount window.",
+  items: [
+    {
+      name: "QDRO or IRA letter / IRA DRO",
+      price: "$1,000",
+      regularPrice: "$1,100",
+      unit: "per order",
+      savingsLabel: "Save $100",
+    },
+    {
+      name: "Joinder documents when required",
+      price: "$400",
+      regularPrice: "$425",
+      unit: "per set",
+      savingsLabel: "Save $25",
+    },
+  ],
+  note:
+    "An additional $50 discount per QDRO may apply when multiple orders are prepared on one case. Joinder discounts apply when two or more sets are required. Extra fees may apply for certain calculations—call or email to confirm what your matter requires.",
+} as const;
+
+export const whyTrust = [
+  {
+    title: "Affordability without compromise",
+    description:
+      "Flat fees matter—but having the order prepared correctly the first time matters more.",
+  },
+  {
+    title: "Prompt draft preparation",
+    description:
+      "Draft QDROs are prepared and mailed as soon as possible, generally within days after receipt of requested documents.",
+  },
+  {
+    title: "Clear communication",
+    description:
+      "Consultations by phone, email, or mail. Voicemail messages are returned promptly—usually the same or next business day.",
+  },
+  {
+    title: "Focused QDRO experience",
+    description:
+      "Decades preparing retirement division documents for California family law—not general practice distractions.",
+  },
 ] as const;
+
+export const contactContent = {
+  heading: "Ready to discuss your QDRO?",
+  subtext:
+    "Call or email to confirm plans, pricing, and next steps. Remote service—no in-person office visit required.",
+  voicemailNote:
+    "If you reach voicemail, leave your name, phone number, and a brief description of the retirement plans to be divided.",
+} as const;
