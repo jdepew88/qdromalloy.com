@@ -117,10 +117,10 @@ export const fees = {
   promoSubtext:
     "Pay within 10 days of your bill and opening email and the discounted rate below applies—not the higher standard rate.",
   regularExplainer:
-    "The standard rate is $1,100 per QDRO or IRA letter and $425 per joinder set. Those amounts apply only if payment arrives after the 10-day discount window.",
+    "The standard rate is $1,100 per QDRO or IRA Letter of Instruction. Those amounts apply only if payment arrives after the 10-day discount window.",
   items: [
     {
-      name: "QDRO or IRA letter / IRA DRO",
+      name: "QDRO or IRA Letter of Instruction",
       price: "$1,000",
       regularPrice: "$1,100",
       unit: "per order",
@@ -128,14 +128,19 @@ export const fees = {
     },
     {
       name: "Joinder documents when required",
-      price: "$400",
-      regularPrice: "$425",
-      unit: "per set",
-      savingsLabel: "Save $25",
+      price: "$450",
+      unit: "per set of joinder documents",
+      regularNote:
+        "Multiple joinders are billed at $425 per set when two or more sets are required on one case.",
     },
   ],
-  note:
-    "An additional $50 discount per QDRO applies when multiple orders are prepared on one case. Joinder discounts apply when two or more sets are required. Extra fees may apply for certain calculations—call or email to confirm what your matter requires.",
+  multiDiscount: {
+    headline: "Further discounts on one case",
+    qdroLine:
+      "An additional $50 discount applies for each QDRO when multiple orders are prepared on the same case.",
+  },
+  calculationsNote:
+    "If calculations are required, a third-party actuarial service will have to be used.",
 } as const;
 
 export const whyTrustContent = {

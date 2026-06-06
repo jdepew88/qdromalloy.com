@@ -19,22 +19,41 @@ import { site, fees } from "../../config/site";
       {
         fees.items.map((item) => (
           <li class="fee-card">
-            <p class="fee-card__savings">{item.savingsLabel}</p>
+            <div class="fee-card__badge-slot">
+              {
+                item.savingsLabel ? (
+                  <p class="fee-card__savings">{item.savingsLabel}</p>
+                ) : (
+                  <p class="fee-card__savings fee-card__savings--placeholder" aria-hidden="true">
+                    Save $100
+                  </p>
+                )
+              }
+            </div>
             <p class="fee-card__name">{item.name}</p>
             <p class="fee-card__price">
               <span class="fee-card__amount">{item.price}</span>
               <span class="fee-card__unit">{item.unit}</span>
             </p>
-            <p class="fee-card__regular">
-              Standard rate: <s>{item.regularPrice}</s> {item.unit}
-            </p>
+            <div class="fee-card__spacer" aria-hidden="true"></div>
+            {item.regularPrice && (
+              <p class="fee-card__regular">
+                Standard rate: <s>{item.regularPrice}</s> {item.unit}
+              </p>
+            )}
+            {item.regularNote && <p class="fee-card__regular">{item.regularNote}</p>}
           </li>
         ))
       }
     </ul>
 
+    <div class="fee-multi-discount">
+      <p class="fee-multi-discount__headline">{fees.multiDiscount.headline}</p>
+      <p class="fee-multi-discount__text">{fees.multiDiscount.qdroLine}</p>
+    </div>
+
     <p class="fee-regular-note">{fees.regularExplainer}</p>
-    <p class="fee-note">{fees.note}</p>
+    <p class="fee-note">{fees.calculationsNote}</p>
 
     <div class="fee-cta">
       <BtnLink href={site.phone.href} text={site.primaryPhoneCta} variant="on-dark-primary" />
