@@ -23,10 +23,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 html,
 body {
   margin: 0;
@@ -712,11 +708,10 @@ a:focus-visible {
 }
 
 .contact-band__actions {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 0.5rem;
   padding: 1.5rem;
-  backdrop-filter: blur(6px);
 }
 
 .contact-band__actions .cta-block {
@@ -843,12 +838,8 @@ a:focus-visible {
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
   white-space: nowrap;
-}
-
-.btn:hover {
-  filter: brightness(0.97);
 }
 
 .btn-primary {
