@@ -53,7 +53,7 @@ export const whoContent = {
   body:
     "Parties, attorneys, and family law professionals contact this office when a judgment calls for dividing qualified retirement plans, IRAs, or related accounts and the court documents must be prepared with care.",
   stats: [
-    { value: "1994", label: "Licensed in California" },
+    { value: "1994", label: "Licensed in California and Texas" },
     { value: "1998", label: "Preparing QDROs" },
     { value: "2006", label: "QDRO-only focus" },
   ],
@@ -135,7 +135,7 @@ export const fees = {
     },
   ],
   note:
-    "An additional $50 discount per QDRO may apply when multiple orders are prepared on one case. Joinder discounts apply when two or more sets are required. Extra fees may apply for certain calculations—call or email to confirm what your matter requires.",
+    "An additional $50 discount per QDRO applies when multiple orders are prepared on one case. Joinder discounts apply when two or more sets are required. Extra fees may apply for certain calculations—call or email to confirm what your matter requires.",
 } as const;
 
 export const whyTrustContent = {
