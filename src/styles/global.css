@@ -1,12 +1,12 @@
-@import "tailwindcss";
-
-@theme {
+:root {
   --color-navy: #1a2f4a;
   --color-navy-deep: #0f1c2e;
   --color-accent: #2f5496;
   --color-accent-dark: #234378;
   --color-gold: #b8956a;
   --color-gold-light: #d4bc98;
+  --color-gold-eyebrow: #99784f;
+  --color-gold-eyebrow-light: #c5a574;
   --color-text: #1e293b;
   --color-text-muted: #475569;
   --color-surface: #f6f8fb;
@@ -14,11 +14,23 @@
   --color-surface-warm: #faf7f2;
   --color-border: #d7e0ea;
   --font-serif: Georgia, "Times New Roman", Times, serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body,
@@ -57,7 +69,7 @@ h1, h2, h3, .section-title, .hero__title {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--color-gold-eyebrow);
 }
 
 .section-intro {
@@ -103,7 +115,7 @@ h1, h2, h3, .section-title, .hero__title {
 }
 
 .section-navy .section-eyebrow {
-  color: var(--color-gold-light);
+  color: var(--color-gold-eyebrow-light);
 }
 
 .section-cta {
@@ -160,7 +172,7 @@ a:focus-visible {
   inset: 0;
 }
 
-.hero__bg img {
+.hero__bg-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -926,4 +938,42 @@ a:focus-visible {
 .site-footer-disclaimer {
   margin-top: 1rem;
   color: rgba(255, 255, 255, 0.5);
+}
+
+.container {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+.heading-page {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.not-found__lead {
+  margin-top: 1.25rem;
+  max-width: 42rem;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .not-found__actions {
+    flex-direction: row;
+  }
 }

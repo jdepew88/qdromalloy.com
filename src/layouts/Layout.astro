@@ -7,6 +7,10 @@ export interface Props {
   description?: string;
   canonicalUrl?: string;
   noindex?: boolean;
+  lcpImage?: {
+    href: string;
+    type: string;
+  };
 }
 
 const {
@@ -14,6 +18,7 @@ const {
   description = site.metaDescription,
   canonicalUrl = site.canonicalUrl,
   noindex = false,
+  lcpImage,
 } = Astro.props;
 ---
 
@@ -22,6 +27,12 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      lcpImage && (
+        <link rel="preload" as="image" href={lcpImage.href} type={lcpImage.type} fetchpriority="high" />
+      )
+    }
+    <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? (
       <meta name="robots" content="noindex, nofollow" />
@@ -38,8 +49,6 @@ const {
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <title>{title}</title>
-    <slot name="head" />
   </head>
   <body class="page-body">
     <slot />

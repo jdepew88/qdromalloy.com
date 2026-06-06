@@ -10,8 +10,12 @@ import ContactCta from "../components/sections/ContactCta.astro";
 import { site } from "../config/site";
 ---
 
-<Layout>
-  <link slot="head" rel="preload" as="image" href={site.heroImage.avif} type="image/avif" />
+<Layout
+  lcpImage={{
+    href: site.heroImage.avif,
+    type: "image/avif",
+  }}
+>
   <main>
     <Hero />
     <Who />
