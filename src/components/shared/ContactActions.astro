@@ -1,0 +1,44 @@
+---
+import BtnLink from "./BtnLink.astro";
+import { site } from "../../config/site";
+
+export interface Props {
+  showPhoneLabel?: boolean;
+}
+
+const { showPhoneLabel = true } = Astro.props;
+const phoneLabel = `Call ${site.phone.display}`;
+---
+
+<div class="cta-block">
+  {
+    showPhoneLabel && (
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
+        Call the office
+      </p>
+    )
+  }
+  <a href={site.phone.href} class="phone-display" aria-label={phoneLabel}>
+    {site.phone.display}
+  </a>
+  <p class="mt-2 text-sm text-muted">Phone hours: {site.phoneHours}</p>
+  <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+    <BtnLink
+      href={site.phone.href}
+      text="Call for QDRO Assistance"
+      variant="primary"
+      className="btn-block btn-block-sm"
+    />
+    <BtnLink
+      href={site.email.href}
+      text="Email the Office"
+      variant="secondary"
+    />
+  </div>
+  <p class="mt-4 text-muted">
+    <span class="font-medium text-[var(--color-text)]">Email:</span>
+    <a href={site.email.href} class="text-link ml-1">
+      {site.email.display}
+    </a>
+  </p>
+</div>

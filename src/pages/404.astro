@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Container from "../components/shared/Container.astro";
+import BtnLink from "../components/shared/BtnLink.astro";
+import { site } from "../config/site";
+---
+
+<Layout
+  title="Page Not Found | Patrick J. Malloy"
+  description="The page you requested was not found. Contact the office for California QDRO preparation assistance."
+  canonicalUrl={`${site.canonicalUrl}404/`}
+  noindex={true}
+>
+  <main>
+    <section class="section section-white">
+      <Container>
+        <h1 class="heading-page">Page Not Found</h1>
+        <p class="text-muted mt-5 max-w-2xl">
+          The page you requested is not available. Return to the homepage or contact the office for QDRO assistance.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <BtnLink href="/" text="Return to Homepage" variant="primary" />
+          <BtnLink href={site.phone.href} text="Call for QDRO Assistance" variant="secondary" />
+        </div>
+      </Container>
+    </section>
+  </main>
+</Layout>

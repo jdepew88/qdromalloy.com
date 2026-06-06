@@ -1,0 +1,20 @@
+---
+import Container from "../shared/Container.astro";
+import { trustItems } from "../../config/site";
+---
+
+<section aria-labelledby="credentials-heading" class="section section-surface py-8">
+  <Container>
+    <h2 id="credentials-heading" class="sr-only">Credentials</h2>
+    <ul class="grid gap-4 sm:grid-cols-3 sm:gap-6">
+      {
+        trustItems.map((item) => (
+          <li class="flex items-start gap-3">
+            <span class="trust-dot" aria-hidden="true" />
+            <span class="font-medium">{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>

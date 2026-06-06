@@ -1,0 +1,60 @@
+---
+import "../styles/global.css";
+import { site } from "../config/site";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = site.pageTitle,
+  description = site.metaDescription,
+  canonicalUrl = site.canonicalUrl,
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow" />
+    )}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="page-body">
+    <slot />
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p class="site-footer-name">Law Office of Patrick J. Malloy</p>
+        <p class="site-footer-contact">
+          <a href={site.phone.href} class="text-link">{site.phone.display}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={site.email.href} class="text-link">{site.email.display}</a>
+        </p>
+        <p class="site-footer-copy">
+          &copy; {new Date().getFullYear()} Patrick J. Malloy, Attorney at Law. California QDRO preparation services.
+        </p>
+        <p class="disclaimer site-footer-disclaimer">{site.disclaimer}</p>
+      </div>
+    </footer>
+  </body>
+</html>

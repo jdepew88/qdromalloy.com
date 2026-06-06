@@ -1,0 +1,16 @@
+---
+export interface Props {
+  href: string;
+  text: string;
+  variant?: "primary" | "secondary";
+  className?: string;
+}
+
+const { href, text, variant = "primary", className = "" } = Astro.props;
+
+const variantClass = variant === "primary" ? "btn-primary" : "btn-secondary";
+---
+
+<a href={href} class={`btn ${variantClass} ${className}`}>
+  {text}
+</a>
