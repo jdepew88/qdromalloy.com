@@ -5,16 +5,20 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "npm run build && wrangler dev",
     "images:webp": "node scripts/convert-png-to-webp.mjs",
-    "prebuild": "node scripts/convert-png-to-webp.mjs"
+    "prebuild": "node scripts/convert-png-to-webp.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "12",
     "@tailwindcss/vite": "^4.1.5",
     "astro": "^5.7.12",
     "tailwindcss": "^4.1.5"
   },
   "devDependencies": {
-    "sharp": "^0.34.2"
+    "sharp": "^0.34.2",
+    "wrangler": "^4.98.0"
   }
 }
